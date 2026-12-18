@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c183c">
+  <title>Lauluphine Awards ✦ Una gala para el chat</title>
+  <style>
+    :root{color-scheme:dark;--ink:#fff5ee;--pink:#ffb5d3;--rose:#e967a3;--gold:#f8d997;--plum:#281636;--muted:#d6c4d9;--line:#ffffff25}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#170f21;color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-width:320px}
+    button{font:inherit;cursor:pointer}
+    button:focus-visible{outline:3px solid #fff0a9;outline-offset:3px}
+    button:disabled{opacity:.45;cursor:not-allowed}
+    .topbar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px clamp(18px,4vw,60px);border-bottom:1px solid var(--line);background:#201329}
+    .brand{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:bold}
+    .brand span{display:block;color:#ffbfd9;font-size:.62rem;letter-spacing:.14em;margin-top:5px}
+    .top-actions,.actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:9px}
+    .top-status{margin:0;padding:6px 16px;text-align:center;color:#f5d6e5;background:#281a30;font:700 .7rem/1.4 Arial,sans-serif}
+    .top-status:empty{display:none}
+    .active-section-banner{position:sticky;top:0;z-index:10;text-align:center;padding:8px 18px;background:linear-gradient(100deg,#542343,#8c3b66,#542343);border-bottom:2px solid #e8c994;box-shadow:0 6px 24px #170b1d88;color:#ffe9b7}
+    .active-section-banner span{display:block;font:700 .62rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+    .active-section-banner strong{display:block;font:normal clamp(1.7rem,3.8vw,2.7rem)/1.1 Georgia,serif;color:#fff4f4;overflow-wrap:anywhere}
+    .btn{border:1px solid #f8d99775;border-radius:999px;padding:11px 18px;background:#ffffff0b;color:var(--ink);font-family:Arial,sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.02em;transition:transform .2s,background .2s,border-color .2s}
+    .btn:hover:not(:disabled){transform:translateY(-2px);background:#ffffff19;border-color:var(--gold)}
+    .btn.primary{background:linear-gradient(135deg,#ffd8e7,#f595be);color:#54203d;border-color:#ffe8b7;box-shadow:0 6px 25px #f88bb747}
+    .btn.gold{background:linear-gradient(135deg,#f9e3ad,#dba855);color:#4d2c37;border-color:#ffeac2}
+    .btn.small{font-size:.69rem;padding:9px 13px}
+    .stage{position:relative;overflow:hidden;isolation:isolate;min-height:680px;background:radial-gradient(ellipse at 50% 27%,#774d78 0,#452847 31%,#21172f 70%);border-bottom:3px solid #c9945d}
+    .stage:before{content:"";position:absolute;inset:auto -10% -210px;height:340px;border-radius:50%;background:radial-gradient(ellipse,#a0587c 0,#54304d 44%,#29182c 72%);box-shadow:0 -8px 55px #ffbdde20;z-index:-1}
+    .lights{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+    .beam{position:absolute;top:-35%;width:30%;height:130%;opacity:.22;background:linear-gradient(to bottom,#fff0cf99,transparent 83%);clip-path:polygon(47% 0,53% 0,100% 100%,0 100%);transform-origin:50% 0;animation:sweep 8s ease-in-out infinite alternate}
+    .beam:nth-child(1){left:8%;transform:rotate(-18deg)} .beam:nth-child(2){right:8%;animation-delay:-4s;animation-direction:alternate-reverse}
+    @keyframes sweep{to{transform:rotate(22deg)}}
+    .stage-inner{width:min(1120px,100%);margin:auto;padding:43px 24px 42px;position:relative;z-index:1}
+    .eyebrow{text-align:center;text-transform:uppercase;letter-spacing:.28em;color:var(--gold);font:700 .65rem Arial,sans-serif;margin:0 0 12px}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2{font-weight:normal;text-align:center;line-height:1.04}
+    h1{font-size:clamp(3rem,7vw,5.9rem);margin-bottom:14px;letter-spacing:-.045em}
+    h1 em{font-weight:normal;color:var(--pink)}
+    h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:12px;letter-spacing:-.04em}
+    .subtitle{text-align:center;color:#f1dce9;font-size:clamp(.95rem,1.5vw,1.1rem);line-height:1.6;max-width:640px;margin:0 auto 25px}
+    .starline{text-align:center;color:var(--gold);letter-spacing:.7em;margin:19px 0;font-size:.8rem}
+    .scene-grid{display:grid;grid-template-columns:1fr minmax(270px,1.1fr) 1fr;align-items:end;gap:20px;max-width:910px;margin:0 auto}
+    #opening .scene-grid{max-width:900px;margin-top:22px}
+    #opening .hero-object .asset-frame{height:265px}
+    #opening .character img{width:min(100%,240px);height:210px}
+    #opening .character .asset-fallback{height:120px;width:120px}
+    #tribute .scene-grid{max-width:900px;margin-top:8px}
+    #tribute .hero-object .asset-frame{height:270px}
+    #tribute .character img{width:min(100%,240px);height:200px}
+    #tribute .character .asset-fallback{height:105px;width:105px}
+    #tribute .actions.intro-actions{position:relative;margin:4px 0 14px;z-index:8}
+    .character{text-align:center;position:relative;min-width:0}
+    .character img{display:block;width:min(100%,185px);height:185px;object-fit:contain;object-position:bottom;margin:auto;filter:drop-shadow(0 13px 10px #160e1d88);transform-origin:50% 90%;animation:idle 3.2s ease-in-out infinite}
+    .character.bao img{animation-delay:-1.6s}
+    @keyframes idle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-5px)}}
+    .character.talking img{animation:talk .32s ease-in-out infinite alternate}
+    @keyframes talk{to{transform:translateY(-15px) rotate(7deg)}}
+    .character.celebrate img{animation:cheer .38s ease-in-out infinite alternate}
+    @keyframes cheer{from{transform:rotate(-12deg) translateY(0)}to{transform:rotate(12deg) translateY(-22px)}}
+    .speech{position:relative;min-height:54px;background:#fff8f1;color:#58334f;padding:12px 14px;border:2px solid #edc69c;border-radius:18px;font:700 .77rem/1.35 Arial,sans-serif;box-shadow:0 5px 0 #b87b91}
+    .speech:after{content:"";position:absolute;bottom:-10px;left:45%;width:14px;height:14px;background:#fff8f1;border-right:2px solid #edc69c;border-bottom:2px solid #edc69c;transform:rotate(45deg)}
+    .character-name{color:var(--gold);font:700 .62rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;margin-top:8px}
+    .hero-object{text-align:center}
+    .asset-frame{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;min-width:0;min-height:0}
+    .asset-frame img{min-width:0;min-height:0;max-width:100%;max-height:100%}
+    .hero-object .asset-frame{height:270px}
+    .hero-object img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px #ffd19d66) drop-shadow(0 14px 12px #160e1d88);animation:float 3s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}
+    .asset-fallback{display:none;place-items:center;text-align:center;width:160px;height:160px;border:1px dashed #f8d997a8;border-radius:50%;background:#ffffff0a;color:#f3d9d4;font:700 .72rem/1.6 Arial,sans-serif;padding:15px}
+    .asset-frame.missing img{display:none}.asset-frame.missing .asset-fallback{display:grid}
+    .character .asset-fallback{margin:auto;height:150px;width:150px}
+    .plaque{display:inline-block;background:linear-gradient(135deg,#f9e3ac,#c89156);border:2px solid #fff0be;color:#5a3540;border-radius:3px;padding:8px 25px;font:700 .6rem Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 6px 0 #775047}
+    .intro-actions{margin-top:28px}
+    .curtain{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+    .curtain:before,.curtain:after{content:"";position:absolute;top:-2%;bottom:-2%;width:53%;background:repeating-linear-gradient(90deg,#9b285b 0,#c34a7d 12%,#8f2456 24%,#d05b8c 36%);box-shadow:inset 0 0 90px #3d102c99,0 0 30px #160c1b99;transition:transform 1.05s cubic-bezier(.65,0,.35,1)}
+    .curtain:before{left:0;border-right:5px solid #dbb16e;transform:translateX(-104%);border-radius:0 0 45% 0}
+    .curtain:after{right:0;border-left:5px solid #dbb16e;transform:translateX(104%);border-radius:0 0 0 45%}
+    .stage.closed .curtain:before,.stage.closed .curtain:after{transform:translateX(0)}
+    .curtain-intro{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:24px;pointer-events:none}
+    .curtain-intro-card{max-width:440px;padding:24px;text-align:center;pointer-events:auto;color:#fff4e6}
+    .curtain-intro-card h2{font-size:clamp(2.2rem,6vw,4rem);text-shadow:0 3px 14px #4d1739}
+    .curtain-intro-card p{color:#fff3dc;line-height:1.5;text-shadow:0 2px 8px #4d1739}
+    .curtain-intro-card .intro-star{font-size:2rem;color:#ffe0a2;animation:twinkle 1s ease-in-out infinite alternate}
+    #opening.opening-enter{animation:opening-enter 1.4s ease-out both}
+    @keyframes opening-enter{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    .valance{position:absolute;top:-34px;left:-3%;width:106%;height:75px;border-radius:0 0 50% 50%;background:linear-gradient(#8b2454,#d45b8b 75%,#aa396a);border-bottom:4px solid #dcb174;z-index:6;pointer-events:none;box-shadow:0 5px 15px #1a0b1c66}
+    .valance:after{content:"✦";display:block;text-align:center;color:#ffe9aa;font-size:1.2rem;padding-top:38px}
+    .garland{position:absolute;z-index:7;top:24px;left:2%;width:96%;height:22px;border-top:2px solid #e8c88a;display:flex;justify-content:space-around;pointer-events:none}
+    .garland i{width:9px;height:13px;border-radius:50%;background:#ffe5a7;box-shadow:0 0 10px #ffe2a8;animation:twinkle 2s ease-in-out infinite alternate}
+    .garland i:nth-child(3n){background:#ffc2d8;box-shadow:0 0 10px #ff96bd;animation-delay:-.8s}
+    .garland i:nth-child(3n+1){background:#c9e6d1;box-shadow:0 0 10px #aee4c2;animation-delay:-1.4s}
+    @keyframes twinkle{to{opacity:.5}}
+    .holiday-accent{text-align:center;color:#f7d8a1;letter-spacing:.5em;margin:8px 0 16px}
+    .section-name{overflow-wrap:anywhere;color:var(--pink)}
+    .tribute-card{max-width:720px;margin:20px auto}
+    .dedication{color:#76546c;line-height:1.7;overflow-wrap:anywhere}
+    .csv-help{max-width:720px;margin:15px auto;text-align:center;color:#f6dce9;font: .8rem/1.5 Arial,sans-serif}
+    .csv-help .btn{margin-top:8px}
+    .start-overlay{position:relative;z-index:7;width:100%;margin:2px auto 16px;text-align:center}
+    .start-overlay p{color:#fff3dc;text-shadow:0 2px 8px #3d102c;font-size:1.2rem}
+    .start-overlay button{pointer-events:auto}
+    .stage:not(.closed) .start-overlay p{display:none}
+    .panel{background:linear-gradient(145deg,#fff8f1,#f9eaf4);color:#50394f;border:1px solid #fff6d8;border-radius:18px;padding:clamp(20px,4vw,32px);box-shadow:0 15px 40px #190e2170}
+    .category-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:28px;align-items:center;max-width:1020px;margin:25px auto 0}
+    .panel-label{color:#ae6484;font:700 .65rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.2em;margin-bottom:12px}
+    .category-title{font-size:clamp(1.7rem,3vw,2.5rem);line-height:1.1;margin-bottom:10px;color:#56304c}
+    .description{color:#80697b;line-height:1.55;font-size:.95rem}
+    .nominees{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px}
+    .nominees li{border:1px solid #e9d1da;background:#fffdfb;padding:10px 12px;border-radius:10px;font:700 .8rem Arial,sans-serif}
+    .nominees li:before{content:"✦";color:#d39d61;margin-right:10px}
+    .winner{padding:14px;text-align:center;border-radius:12px;background:#f8e3ee;color:#8f4267;margin:15px 0;font:700 .85rem Arial,sans-serif}
+    .winner strong{display:block;font:normal 1.7rem Georgia,serif;color:#65324f;margin-top:6px;overflow-wrap:anywhere}
+    .winner[hidden],[hidden]{display:none!important}
+    .award-modal{width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid #e8c994;border-radius:20px;background:#301b35;color:var(--ink);box-shadow:0 25px 90px #130a1dc9;overflow:auto}
+    .award-modal::backdrop{background:#160b20d9;backdrop-filter:blur(5px)}
+    .section-modal{width:min(960px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:clamp(20px,4vw,36px);border:3px solid #e8c994;border-radius:22px;background:radial-gradient(ellipse at top,#89567c,#482342 65%,#281636);color:var(--ink);box-shadow:0 25px 90px #130a1df0,inset 0 0 0 5px #ffffff12;overflow:auto;text-align:center}
+    .section-modal::backdrop{background:#160b20e8;backdrop-filter:blur(6px)}
+    .section-modal h2{font-size:clamp(2.5rem,7vw,5.5rem);text-shadow:0 4px 20px #f49dc866}
+    .section-modal .subtitle{margin-bottom:12px}
+    .section-modal .hero-object .asset-frame{height:clamp(115px,25vh,220px)}
+    .section-modal .character img{height:clamp(110px,22vh,190px)}
+    .section-modal .intro-actions{margin-top:16px}
+    #stage{scroll-margin-top:5rem}
+    .modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font:700 .72rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#f8d997}
+    .modal-close{width:36px;height:36px;padding:0;font-size:1.2rem}
+    .modal-actions{margin-top:14px}
+    .modal-status{margin:10px 0 0;text-align:center;color:#f5d6e5;font: .75rem/1.4 Arial,sans-serif}
+    .modal-status:empty{display:none}
+    .modal-confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+    .special-trophy-modal{width:min(760px,calc(100% - 24px))}
+    .special-trophy-frame{height:min(68dvh,600px);border:1px solid #e8c994;border-radius:12px;background:radial-gradient(circle,#fff6ed,#eac4d9)}
+    .special-trophy-frame img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 18px #68415a55)}
+    .winner-modal{text-align:center}
+    .winner-modal .modal-heading{text-align:left}
+    .winner-announcement{padding:24px 18px;border:1px solid #e8c994;border-radius:12px;background:radial-gradient(circle at top,#fce6ed,#eecbdf);color:#653b58}
+    .winner-announcement .asset-frame{height:150px;margin:6px auto}
+    .winner-announcement img{width:100%;height:100%;object-fit:contain}
+    .winner-announcement h2{font:italic 600 clamp(2.2rem,7vw,3.8rem)/1.1 "Brush Script MT","Segoe Script","Lucida Handwriting",cursive;color:#934261;overflow-wrap:anywhere;margin:12px 0}
+    .winner-announcement p{margin:8px 0;overflow-wrap:anywhere}
+    .winner-announcement .eyebrow{color:#a65578}
+    .diploma{min-height:390px;text-align:center;position:relative;overflow:hidden;border:5px solid #ad6d78;outline:1px solid #dfbf7d;outline-offset:-13px;background:radial-gradient(circle at 50% 28%,#fffefa 0,#fff5ef 48%,#f7dce8 100%);border-radius:5px;padding:44px 38px 28px;color:#623b58;box-shadow:inset 0 0 0 3px #f7e1b5,inset 0 0 70px #dcaabb50}
+    .diploma:before,.diploma:after{position:absolute;top:15px;font-size:1.9rem;color:#b56f7e;opacity:.85}
+    .diploma:before{content:"❄";left:22px}.diploma:after{content:"❄";right:22px}
+    .diploma-garland{position:absolute;top:0;left:8%;right:8%;height:28px;border-bottom:1px solid #c9a263;border-radius:0 0 50% 50%;color:#cc6983;letter-spacing:.9em;font-size:.8rem;white-space:nowrap;overflow:hidden}
+    .diploma-garland:before{content:"● ✦ ● ✦ ● ✦ ● ✦ ● ✦ ● ✦ ●"}
+    .diploma-seal{width:48px;height:48px;display:grid;place-items:center;margin:10px auto 0;border:2px solid #d4ae6e;border-radius:50%;background:#a94564;color:#fff4d8;font-size:1.3rem;box-shadow:0 0 0 4px #f4dfbc}
+    .diploma-ribbon{display:inline-block;background:#a94564;color:#fff3dc!important;border:1px solid #d4ae6e;padding:7px 14px;margin:6px auto}
+    .diploma-flourish{color:#bb8d53;letter-spacing:.45em;font-size:1.05rem;margin:10px 0}
+    .diploma-ornaments{color:#b96a7b;font-size:1rem;letter-spacing:.35em;margin:4px 0 8px}
+    .diploma-awarded{font:italic .8rem Georgia,serif;color:#a47486;margin:6px 0 0}
+    .diploma.revealed{animation:diploma-in .75s cubic-bezier(.2,1.5,.4,1) both}
+    @keyframes diploma-in{from{opacity:0;transform:scale(.65) rotate(-4deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+    .diploma .asset-frame{height:230px;margin:8px auto}
+    .diploma img{width:100%;height:100%;object-fit:contain}
+    .diploma .asset-fallback{width:90px;height:90px;font-size:.55rem}
+    .diploma small{font:700 .57rem Arial,sans-serif;color:#b78461;letter-spacing:.2em;text-transform:uppercase}
+    .diploma h3{font:italic 600 clamp(2rem,6vw,3rem)/1.15 "Brush Script MT","Segoe Script","Lucida Handwriting",cursive;color:#984667;margin:8px 0;overflow-wrap:anywhere;text-shadow:1px 2px 0 #f4d0cb}
+    .diploma h3:after{content:"";display:block;width:min(180px,70%);height:1px;margin:9px auto;background:linear-gradient(90deg,transparent,#d1a96e,transparent)}
+    .diploma p{font-size:1rem;color:#927187;margin:8px 0;overflow-wrap:anywhere}
+    .category-nav{margin-top:22px}
+    .presenters{display:flex;justify-content:center;align-items:end;gap:18px;margin:0 auto;width:100%}
+    .presenters .character{width:50%;min-width:0}
+    .presenters .character .asset-frame{height:210px}
+    .presenters .character img{width:100%;height:100%;max-width:210px}
+    .presenters .speech{font-size:.78rem;min-height:52px}
+    #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+    @media(max-width:700px){.topbar{align-items:flex-start;flex-direction:column}.stage-inner{padding:47px 16px 35px}.scene-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,.85fr);gap:7px}.character img{height:125px}#opening .character img,#tribute .character img{height:150px}.character .asset-fallback{width:90px;height:90px;font-size:.57rem}.hero-object .asset-frame,#opening .hero-object .asset-frame,#tribute .hero-object .asset-frame{height:210px}.speech{padding:9px 6px;font-size:.65rem;min-height:58px}.category-layout{grid-template-columns:1fr}.stage{min-height:620px}.presenters{gap:12px;max-width:440px}.presenters .character .asset-frame{height:160px}.presenters .speech{font-size:.7rem}.diploma{padding:40px 22px 24px}.diploma .asset-frame{height:200px}.award-modal{padding:12px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">✦ Lauluphine Awards <span>Una noche hecha para el chat</span></div>
+    <div class="top-actions">
+      <button class="btn small" id="soundBtn" type="button" aria-pressed="false">♪ Silenciar</button>
+      <button class="btn small" id="curtainBtn" type="button" aria-pressed="true">Abrir telón</button>
+    </div>
+  </header>
+  <p class="top-status" id="status" role="status" aria-live="polite"></p>
+  <aside class="active-section-banner" id="activeSectionBanner" aria-label="Sección actual" hidden>
+    <span>✦ Premios de ✦</span><strong id="activeSectionName"></strong>
+  </aside>
+  <main>
+    <section class="stage closed" id="stage" aria-label="Escenario de la gala">
+      <div class="lights" aria-hidden="true"><div class="beam"></div><div class="beam"></div></div>
+      <div class="valance" aria-hidden="true"></div><div class="curtain" aria-hidden="true"></div>
+      <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="stage-inner">
+        <section id="opening">
+          <p class="eyebrow">Una gala muy especial · ✦ · En vivo desde el chat</p>
+          <h1>Lauluphine <em>Awards</em></h1>
+          <div class="holiday-accent" aria-hidden="true">❄ ✦ ❄</div>
+          <p class="subtitle">Una noche para celebrar las risas, los momentos inolvidables y a quienes hacen de esta comunidad un lugar mágico.</p>
+          <div class="start-overlay" id="startOverlay"><button class="btn primary" id="startBtn" type="button" disabled>✦ Continuar al homenaje</button></div>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton">
+              <div class="speech">¡Tenemos una sorpresa para ti!</div>
+              <div class="asset-frame"><img data-asset="botton" alt="Botton, el presentador"><div class="asset-fallback">Botton<br>imagen no disponible</div></div>
+              <div class="character-name">Botton · anfitrión</div>
+            </div>
+            <div class="hero-object">
+              <div class="asset-frame"><img data-asset="lauluphine" alt="Lauluphine"><div class="asset-fallback">Lauluphine<br>imagen no disponible</div></div>
+              <div class="plaque">Nuestra estrella ✦</div>
+            </div>
+            <div class="character bao" data-character="bao">
+              <div class="speech">¡Bienvenidos a nuestra gala!</div>
+              <div class="asset-frame"><img data-asset="bao" alt="Bao, el presentador"><div class="asset-fallback">Bao<br>imagen no disponible</div></div>
+              <div class="character-name">Bao · anfitrión</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tribute" hidden>
+          <p class="eyebrow">❄ El premio especial de la noche ❄</p>
+          <h2>Para nuestra <em>Lauluphine</em></h2>
+          <p class="subtitle">Un reconocimiento para la mejor streamer, preparado con cariño por toda su comunidad. ♡</p>
+          <div class="actions intro-actions"><button class="btn primary" id="showDedication" type="button">✦ Para Lauluphine</button></div>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton"><div class="speech">¡Gracias por cada sonrisa, Lau!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton<br>imagen no disponible</div></div><div class="character-name">Botton</div></div>
+            <div class="hero-object"><div class="asset-frame"><img data-asset="trophyEspecial" alt="Trofeo especial para Lauluphine"><div class="asset-fallback">Trofeo especial<br>imagen no disponible</div></div><div class="plaque">Para Lauluphine ✦</div></div>
+            <div class="character bao" data-character="bao"><div class="speech">¡El primer trofeo es tuyo!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao<br>imagen no disponible</div></div><div class="character-name">Bao</div></div>
+          </div>
+          <div id="specialReveal" hidden>
+            <div class="panel tribute-card">
+              <p class="panel-label">✦ Una dedicación de su chat ✦</p>
+              <div class="dedication" id="dedicationText">
+                <p><strong>🏆💜 ¡Para nuestra mejor streamer!</strong></p>
+                <p>De parte de todo tu chat, queremos desearte de corazón que te lleves ese premio, porque si alguien lo merece, eres tú. Gracias por regalarnos noche tras noche tantas risas, alegría y momentos que hacen que muchos esperemos con ilusión la hora de tu directo.</p>
+                <p>Eres una mujer muy linda, y no hablamos de lo físico, sino de esa hermosa persona que eres, de tu corazón, tu espontaneidad y esa manera tan especial que tienes de alegrarle la vida a tantas personas, incluso sin saberlo.</p>
+                <p>Y claro, sabemos que manejar no es precisamente tu talento estrella, que a veces las balas toman sus propias decisiones y que la puntería de vez en cuando se va de vacaciones 😂, pero ¿sabes qué? En algo nunca fallas: en sacarnos una sonrisa y hacernos pasar noches increíbles.</p>
+                <p>No necesitas acertar todas las balas para ganar nuestro cariño. Para nosotros ya tienes el premio más importante: una comunidad que te admira, te quiere y está feliz de acompañarte noche tras noche.</p>
+                <p><strong>¡Que se lleve el premio la mejor streamer, porque para nosotros ya eres la ganadora!</strong> ❤️</p>
+                <p>Con mucho cariño, de parte de todo tu chat. 💜</p>
+              </div>
+            </div>
+            <div class="csv-help" id="csvHelp" hidden>
+              <span id="csvHelpText"></span><br>
+              <button class="btn small" id="loadLocalCsv" type="button">Seleccionar premios.csv</button>
+              <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+            </div>
+            <div class="actions intro-actions">
+              <button class="btn gold" id="viewSpecial" type="button">✦ Ver premio especial</button>
+              <button class="btn primary" id="toCategories" type="button">Iniciar premiación →</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="sectionIntro" hidden>
+          <dialog class="section-modal" id="sectionAnnouncement" aria-labelledby="sectionAnnouncementTitle" aria-describedby="sectionIntroDescription">
+          <p class="eyebrow">❄ Una nueva sección comienza ❄</p>
+          <h2 id="sectionAnnouncementTitle">Premios de <span class="section-name" id="sectionIntroName"></span></h2>
+          <p class="subtitle" id="sectionIntroDescription"></p>
+          <p class="subtitle" id="sectionCountdown"></p>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton"><div class="speech">¡Bienvenidos a una nueva sección!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton<br>imagen no disponible</div></div><div class="character-name">Botton · anfitrión</div></div>
+            <div class="hero-object"><div class="asset-frame" id="sectionIntroTrophy"><img data-asset="trophy" alt="Trofeo Principal"><div class="asset-fallback">Trofeo Principal<br>imagen no disponible</div></div><div class="asset-frame" id="sectionIntroTrophy50" hidden><img data-asset="trophy50" alt="Trofeo especial nivel 50"><div class="asset-fallback">Trofeo nivel 50<br>imagen no disponible</div></div><div class="plaque">Una nueva aventura ✦</div></div>
+            <div class="character bao" data-character="bao"><div class="speech">¡Preparen sus porras, chat!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao<br>imagen no disponible</div></div><div class="character-name">Bao · anfitrión</div></div>
+          </div>
+          <div class="actions intro-actions"><button class="btn" id="sectionIntroBack" type="button">← Anterior</button></div>
+          </dialog>
+        </section>
+
+        <section id="categories" hidden>
+          <p class="eyebrow" id="categoryCounter"></p>
+          <h2>Y el premio es para…</h2>
+          <p class="subtitle">Grandes momentos, personas increíbles y un poquito de magia gamer.</p>
+          <div class="category-layout">
+            <div class="panel">
+              <p class="panel-label">✦ Categoría</p>
+              <h3 class="category-title" id="categoryTitle" tabindex="-1"></h3>
+              <p class="description" id="categoryDescription"></p>
+              <p class="panel-label">Las nominaciones</p>
+              <ul class="nominees" id="nominees"></ul>
+              <div class="winner" id="winnerBox" hidden>✦ El premio es para ✦<strong id="winnerName"></strong></div>
+              <div class="actions">
+                <button class="btn primary" id="revealBtn" type="button">✦ Revelar ganador</button>
+                <button class="btn gold" id="viewAward" type="button" hidden>✦ Ver premio</button>
+              </div>
+            </div>
+            <div class="presenters">
+              <div class="character botton" data-character="botton"><div class="speech">¡Qué emoción!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton</div></div><div class="character-name">Botton · anfitrión</div></div>
+              <div class="character bao" data-character="bao"><div class="speech">¡Mucha suerte!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao</div></div><div class="character-name">Bao · anfitrión</div></div>
+            </div>
+          </div>
+          <div class="actions category-nav"><button class="btn" id="prevBtn" type="button">← Anterior</button><button class="btn" id="nextBtn" type="button">Siguiente →</button><button class="btn gold" id="skipToLevel50" type="button">Ir a premiación especial ✦</button></div>
+        </section>
+
+        <section id="sectionEnd" hidden>
+          <p class="eyebrow">✦ Cierre de sección ✦</p>
+          <h2>¡Gracias, <span class="section-name" id="sectionEndName"></span>!</h2>
+          <p class="subtitle" id="sectionEndDescription"></p>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton"><div class="speech">¡Un aplauso para esta sección!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton<br>imagen no disponible</div></div><div class="character-name">Botton · anfitrión</div></div>
+            <div class="hero-object"><div class="asset-frame"><img data-asset="trophy" alt="Trofeo Principal"><div class="asset-fallback">Trofeo Principal<br>imagen no disponible</div></div><div class="plaque">Momentos para recordar ✦</div></div>
+            <div class="character bao" data-character="bao"><div class="speech">¡Qué bonito celebrarlo juntos!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao<br>imagen no disponible</div></div><div class="character-name">Bao · anfitrión</div></div>
+          </div>
+          <div class="actions intro-actions"><button class="btn" id="sectionEndBack" type="button">← Volver a la categoría</button><button class="btn primary" id="sectionEndNext" type="button">Siguiente sección →</button></div>
+        </section>
+
+        <section id="level50" hidden>
+          <p class="eyebrow">✦ Un reconocimiento muy especial ✦</p>
+          <h2 id="level50Title" tabindex="-1">¡<span data-level50-fan></span>, primer fan <em>nivel 50</em>!</h2>
+          <p class="subtitle">Por tu apoyo durante todo el año y por ser el primer fan en alcanzar el nivel 50. ¡Gracias por acompañarnos y hacer brillar esta comunidad! ♡</p>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton"><div class="speech">¡Tu apoyo merece una gran celebración!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton<br>imagen no disponible</div></div><div class="character-name">Botton · anfitrión</div></div>
+            <div class="hero-object"><div class="asset-frame"><img data-asset="trophy50" alt="Trofeo especial para el primer fan de nivel 50"><div class="asset-fallback">Trofeo nivel 50<br>imagen no disponible</div></div><div class="plaque">Primer fan nivel 50 ✦</div></div>
+            <div class="character bao" data-character="bao"><div class="speech">¡Gracias por estar con nosotros todo el año!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao<br>imagen no disponible</div></div><div class="character-name">Bao · anfitrión</div></div>
+          </div>
+          <div class="actions intro-actions"><button class="btn gold" id="viewLevel50" type="button">✦ Ver premio especial</button><button class="btn" id="level50Back" type="button">← Apertura de sección</button><button class="btn primary" id="level50Finish" type="button">Finalizar sección →</button></div>
+        </section>
+
+        <section id="level50End" hidden>
+          <p class="eyebrow">✦ Cierre de sección ✦</p>
+          <h2>¡Gracias, <span class="section-name" data-level50-fan></span>!</h2>
+          <p class="subtitle">Gracias por acompañarnos y apoyarnos durante todo el año. ¡Ahora celebremos juntos el cierre de la gala! ♡</p>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton"><div class="speech">¡Un aplauso para este fan especial!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton<br>imagen no disponible</div></div><div class="character-name">Botton · anfitrión</div></div>
+            <div class="hero-object"><div class="asset-frame"><img data-asset="trophy50" alt="Trofeo especial nivel 50"><div class="asset-fallback">Trofeo nivel 50<br>imagen no disponible</div></div><div class="plaque">Gracias por tu apoyo ✦</div></div>
+            <div class="character bao" data-character="bao"><div class="speech">¡Y ahora, un premio para todo el chat!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao<br>imagen no disponible</div></div><div class="character-name">Bao · anfitrión</div></div>
+          </div>
+          <div class="actions intro-actions"><button class="btn" id="level50EndBack" type="button">← Volver al premio</button><button class="btn primary" id="toGalaFinale" type="button">Ir al cierre de la gala ✦</button></div>
+        </section>
+
+        <section id="finale" hidden>
+          <p class="eyebrow">Un premio para toda la comunidad</p>
+          <h2>Un trofeo para <em>el chat</em></h2>
+          <p class="subtitle">Y para quienes no ganaron una categoría: este Trofeo Principal también es suyo. Gracias por estar, acompañar y hacer brillar esta comunidad. ♡</p>
+          <div class="scene-grid">
+            <div class="character botton" data-character="botton"><div class="speech">¡Cada persona del chat cuenta!</div><div class="asset-frame"><img data-asset="botton" alt="Botton"><div class="asset-fallback">Botton<br>imagen no disponible</div></div><div class="character-name">Botton</div></div>
+            <div class="hero-object"><div class="asset-frame"><img data-asset="trophy" alt="Trofeo Principal para el chat"><div class="asset-fallback">Trofeo Principal<br>imagen no disponible</div></div><button class="plaque" id="viewChat" type="button">Para todo el chat ✦</button></div>
+            <div class="character bao" data-character="bao"><div class="speech">¡Este trofeo es para ustedes!</div><div class="asset-frame"><img data-asset="bao" alt="Bao"><div class="asset-fallback">Bao<br>imagen no disponible</div></div><div class="character-name">Bao</div></div>
+          </div>
+          <div class="actions intro-actions"><button class="btn gold" id="downloadChat" type="button">Descargar trofeo del chat (PNG)</button><button class="btn" id="backSpecialEnd" type="button">← Volver a la sección especial</button><button class="btn" id="restart" type="button">Volver al inicio</button></div>
+        </section>
+      </div>
+      <div class="curtain-intro" id="curtainIntro">
+        <div class="curtain-intro-card">
+          <div class="intro-star" aria-hidden="true">✦</div>
+          <p class="eyebrow">Una noche mágica está por comenzar</p>
+          <h2>Lauluphine <em>Awards</em></h2>
+          <p id="introMessage" role="status" aria-live="polite">Enciende la música y prepárate para la gala.</p>
+          <button class="btn gold" id="introBtn" type="button">♪ Iniciar gala</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog class="award-modal special-trophy-modal" id="specialTrophyModal" aria-labelledby="specialTrophyTitle">
+    <div class="modal-heading"><span id="specialTrophyTitle">✦ Trofeo especial para Lauluphine ✦</span><button class="btn modal-close" id="closeSpecialTrophy" type="button" aria-label="Cerrar trofeo especial">×</button></div>
+    <div class="asset-frame special-trophy-frame"><img data-asset="trophyEspecial" alt="Trofeo especial para Lauluphine"><div class="asset-fallback">Trofeo especial<br>imagen no disponible</div></div>
+    <div class="actions modal-actions"><button class="btn primary" id="readDedication" type="button">Ver dedicatoria →</button></div>
+    <canvas class="modal-confetti" id="specialTrophyConfetti" aria-hidden="true"></canvas>
+  </dialog>
+  <dialog class="award-modal winner-modal" id="winnerModal" aria-labelledby="winnerModalTitle">
+    <div class="modal-heading"><span id="winnerModalTitle">✦ ¡Tenemos ganador! ✦</span><button class="btn modal-close" id="closeWinner" type="button" aria-label="Cerrar anuncio">×</button></div>
+    <div class="winner-announcement">
+      <p class="eyebrow">❄ Y el premio es para ❄</p>
+      <div class="asset-frame"><img data-asset="trophy" alt="Trofeo Principal"><div class="asset-fallback">Trofeo Principal<br>no disponible</div></div>
+      <h2 id="modalWinner"></h2>
+      <p id="modalCategory"></p>
+      <div class="diploma-flourish" aria-hidden="true">❄ ✦ ♡ ✦ ❄</div>
+    </div>
+    <div class="actions modal-actions">
+      <button class="btn gold" id="winnerViewAward" type="button">✦ Ver premio</button>
+      <button class="btn primary" id="winnerNext" type="button">Siguiente categoría →</button>
+    </div>
+    <canvas class="modal-confetti" id="winnerConfetti" aria-hidden="true"></canvas>
+  </dialog>
+  <dialog class="award-modal" id="awardModal" aria-labelledby="modalTitle">
+    <div class="modal-heading"><span id="modalTitle">✦ Tu premio de la gala ✦</span><button class="btn modal-close" id="closeAward" type="button" aria-label="Cerrar premio">×</button></div>
+    <div class="diploma" id="specialDiploma" hidden>
+      <div class="diploma-garland" aria-hidden="true"></div>
+      <small>❄ Lauluphine Awards · Premio especial ❄</small>
+      <div class="asset-frame"><img data-asset="trophyEspecial" alt="Trofeo especial de Lauluphine"><div class="asset-fallback">Trofeo especial<br>no disponible</div></div>
+      <small class="diploma-ribbon">Reconocimiento a la mejor streamer</small>
+      <div class="diploma-awarded">Con todo nuestro cariño, para</div>
+      <h3>Lauluphine</h3>
+      <div class="diploma-ornaments" aria-hidden="true">❦ ❄ ✦ ❄ ❦</div>
+      <div class="diploma-flourish" aria-hidden="true">❄ ✦ ♡ ✦ ❄</div>
+      <p>Con todo el cariño de tu chat ♡</p>
+      <div class="diploma-seal" aria-hidden="true">✦</div>
+    </div>
+    <div class="diploma" id="diploma" hidden>
+      <div class="diploma-garland" aria-hidden="true"></div>
+      <small>❄ Lauluphine Awards ❄</small>
+      <div class="asset-frame"><img data-asset="trophy" alt="Trofeo Principal"><div class="asset-fallback">Trofeo Principal<br>no disponible</div></div>
+      <small class="diploma-ribbon">Diploma de reconocimiento</small>
+      <div class="diploma-awarded">Con todo nuestro cariño, para</div>
+      <h3 id="diplomaWinner"></h3>
+      <p id="diplomaCategory"></p>
+      <div class="diploma-ornaments" aria-hidden="true">❦ ❄ ✦ ❄ ❦</div>
+      <div class="diploma-flourish" aria-hidden="true">❄ ✦ ♡ ✦ ❄</div>
+      <small>Con cariño, Lauluphine y su comunidad ♡</small>
+      <div class="diploma-seal" aria-hidden="true">✦</div>
+    </div>
+    <div class="diploma" id="chatDiploma" hidden>
+      <div class="diploma-garland" aria-hidden="true"></div>
+      <small>❄ Lauluphine Awards ❄</small>
+      <div class="asset-frame"><img data-asset="trophy" alt="Trofeo Principal para el chat"><div class="asset-fallback">Trofeo Principal<br>no disponible</div></div>
+      <small class="diploma-ribbon">Un trofeo para nuestra comunidad</small>
+      <div class="diploma-awarded">Con todo nuestro cariño, para</div>
+      <h3>Para todo el chat</h3>
+      <p>Para quienes hacen magia en cada momento</p>
+      <div class="diploma-ornaments" aria-hidden="true">❦ ❄ ✦ ❄ ❦</div>
+      <div class="diploma-flourish" aria-hidden="true">❄ ✦ ♡ ✦ ❄</div>
+      <small>Con cariño, Lauluphine y su comunidad ♡</small>
+      <div class="diploma-seal" aria-hidden="true">✦</div>
+    </div>
+    <div class="diploma" id="level50Diploma" hidden>
+      <div class="diploma-garland" aria-hidden="true"></div>
+      <small>❄ Lauluphine Awards · Premio especial ❄</small>
+      <div class="asset-frame"><img data-asset="trophy50" alt="Trofeo especial para el primer fan de nivel 50"><div class="asset-fallback">Trofeo nivel 50<br>no disponible</div></div>
+      <small class="diploma-ribbon">Reconocimiento especial</small>
+      <div class="diploma-awarded">Con todo nuestro cariño, para</div>
+      <h3 data-level50-fan></h3>
+      <p>Por tu apoyo durante todo el año y por ser el primer fan en alcanzar el nivel 50. ¡Gracias por acompañarnos! ♡</p>
+      <div class="diploma-ornaments" aria-hidden="true">❦ ❄ ✦ ❄ ❦</div>
+      <div class="diploma-flourish" aria-hidden="true">❄ ✦ ♡ ✦ ❄</div>
+      <small>Con cariño, Lauluphine y su comunidad ♡</small>
+      <div class="diploma-seal" aria-hidden="true">✦</div>
+    </div>
+    <div class="actions modal-actions"><button class="btn gold" id="downloadAward" type="button">Descargar diploma (PNG)</button></div>
+    <p class="modal-status" id="modalStatus" role="status" aria-live="polite"></p>
+    <canvas class="modal-confetti" id="modalConfetti" aria-hidden="true"></canvas>
+  </dialog>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script>
+    // Coloca los PNG en la carpeta assets, incluidos trophy_especial.png y trophy_50.png.
+    const ASSETS = { lauluphine: './assets/lauluphine.png', trophy: './assets/trophy.png', botton: './assets/botton.png', bao: './assets/bao.png', trophyEspecial: './assets/trophy_especial.png', trophy50: './assets/trophy_50.png' };
+    const LEVEL_50_FAN = 'Alexis';
+    const TEMPLATE = 'seccion,categoria,descripcion,opciones,ganador\r\n"Videojuegos","Momento del año","El instante que nunca olvidaremos","La gran victoria|El clip inesperado|La noche épica","La gran victoria"\r\n"Personajes","Personaje favorito","El personaje más querido de la comunidad","Estrellita|Luna|Chispita","Estrellita"\r\n"Chat y Streamer","Corazón del chat","Siempre repartiendo buena vibra","Pixel|Mana|Combo","Pixel"\r\n';
+    const $ = id => document.getElementById(id);
+    const stage = $('stage');
+    const scenes = ['opening', 'tribute', 'sectionIntro', 'categories', 'sectionEnd', 'level50', 'level50End', 'finale'];
+    let rows = [], current = 0, revealed = new Set(), scene = 'opening', transitioning = false, revealing = false, revealToken = 0;
+    let sectionIntroTarget = 'categories', level50IntroReturn = 'sectionEnd';
+    let muted = false, audio = null, awardKind = 'category', hostTimer = 0, returnToWinner = false, scrollDedicationOnClose = false;
+    let introState = 'ready', introTimer = 0, introCountdown = 0, sectionTimer = 0, sectionCountdown = 0;
+    const characterTimers = new WeakMap();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    document.querySelectorAll('[data-level50-fan]').forEach(element => { element.textContent = LEVEL_50_FAN; });
+    document.querySelectorAll('img[data-asset]').forEach(img => {
+      img.addEventListener('error', () => img.parentElement.classList.add('missing'));
+      img.addEventListener('load', () => img.parentElement.classList.remove('missing'));
+      img.src = ASSETS[img.dataset.asset];
+    });
+
+    function setStatus(message) {
+      if ($('awardModal').open) $('modalStatus').textContent = message;
+      else $('status').textContent = message;
+    }
+    function parseCsv(text) {
+      const records = [];
+      let row = [], field = '', quoted = false, afterQuote = false;
+      text = text.replace(/^\uFEFF/, '');
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else { quoted = false; afterQuote = true; }
+          } else field += c;
+        } else if (c === '"') {
+          if (field.trim() || afterQuote) throw new Error('Comillas inesperadas en el CSV.');
+          field = ''; quoted = true;
+        } else if (c === ',') { row.push(field); field = ''; afterQuote = false; }
+        else if (c === '\n' || c === '\r') {
+          if (c === '\r' && text[i + 1] === '\n') i++;
+          row.push(field); if (row.some(value => value.trim())) records.push(row);
+          row = []; field = ''; afterQuote = false;
+        } else if (afterQuote) {
+          if (!/\s/.test(c)) throw new Error('Hay texto después de unas comillas de cierre.');
+        } else field += c;
+      }
+      if (quoted) throw new Error('Hay una celda entre comillas sin cerrar.');
+      row.push(field); if (row.some(value => value.trim())) records.push(row);
+      if (!records.length) throw new Error('El CSV está vacío.');
+      const headers = records.shift().map(value => value.trim().toLowerCase());
+      const names = ['seccion', 'categoria', 'descripcion', 'opciones', 'ganador'];
+      const indexes = names.map(name => headers.indexOf(name));
+      if (indexes.some(index => index < 0)) throw new Error('Faltan columnas: seccion, categoria, descripcion, opciones o ganador.');
+      const result = records.map((record, index) => {
+        if (record.length !== headers.length) throw new Error(`La fila ${index + 2} tiene un número incorrecto de columnas.`);
+        const [seccion, categoria, descripcion, opciones, ganador] = indexes.map(i => record[i].trim());
+        const nominees = opciones.split(/[|;]/).map(value => value.trim()).filter(Boolean);
+        if (!seccion || !categoria || !ganador || !nominees.length) throw new Error(`Completa sección, categoría, opciones y ganador en la fila ${index + 2}.`);
+        for (let i = nominees.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [nominees[i], nominees[j]] = [nominees[j], nominees[i]];
+        }
+        return { seccion, categoria, descripcion, nominees, ganador };
+      });
+      if (!result.length) throw new Error('El CSV no contiene categorías.');
+      return result;
+    }
+
+    async function loadCsv() {
+      try {
+        if (window.location.protocol === 'file:') throw new Error('el archivo no puede leer CSV por seguridad del navegador');
+        const response = await fetch('./premios.csv', { cache: 'no-store' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const parsed = parseCsv(await response.text());
+        rows = parsed;
+        $('csvHelp').hidden = true;
+        setStatus(`CSV cargado: ${rows.length} categoría${rows.length === 1 ? '' : 's'}.`);
+      } catch (error) {
+        rows = parseCsv(TEMPLATE);
+        const message = window.location.protocol === 'file:'
+          ? 'Al abrir la página desde el disco, selecciona tu archivo CSV para cargar las categorías. Mientras tanto se muestran ejemplos.'
+          : `No se pudo cargar premios.csv (${error.message}). Se muestran ejemplos; puedes seleccionar tu archivo manualmente.`;
+        $('csvHelpText').textContent = message;
+        $('csvHelp').hidden = false;
+        setStatus(message);
+      } finally {
+        stopHostDialogue();
+        current = 0; revealed.clear(); revealToken++; revealing = false;
+        renderSection(); renderCategory();
+      }
+    }
+
+    function setCurtain(closed) {
+      stage.classList.toggle('closed', closed);
+      $('curtainBtn').textContent = closed ? 'Abrir telón' : 'Cerrar telón';
+      $('curtainBtn').setAttribute('aria-pressed', String(closed));
+    }
+    function completeIntro() {
+      if (introState === 'complete') return;
+      clearTimeout(introTimer); clearInterval(introCountdown);
+      introState = 'complete';
+      $('curtainIntro').hidden = true;
+      $('startBtn').disabled = false;
+      $('opening').classList.add('opening-enter');
+      setCurtain(false);
+      launchConfetti();
+      $('startBtn').focus({ preventScroll: true });
+    }
+    const delay = ms => new Promise(resolve => setTimeout(resolve, reducedMotion.matches ? 0 : ms));
+    function stopSectionCountdown() {
+      clearTimeout(sectionTimer); clearInterval(sectionCountdown);
+      sectionTimer = 0; sectionCountdown = 0;
+    }
+    function startSectionCountdown() {
+      stopSectionCountdown();
+      const deadline = Date.now() + 5000;
+      const update = () => {
+        const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        $('sectionCountdown').textContent = `La premiación comienza en ${remaining} segundo${remaining === 1 ? '' : 's'}…`;
+      };
+      update();
+      sectionCountdown = setInterval(update, 250);
+      sectionTimer = setTimeout(startSelectedSection, 5000);
+    }
+    function startSelectedSection() { changeScene(sectionIntroTarget, sectionIntroTarget === 'level50'); }
+    async function changeScene(next, celebration = false) {
+      if (transitioning) return;
+      const fromSectionIntro = scene === 'sectionIntro';
+      stopSectionCountdown();
+      stopHostDialogue();
+      if ($('sectionAnnouncement').open) $('sectionAnnouncement').close();
+      transitioning = true; revealToken++; revealing = false;
+      $('curtainBtn').disabled = true;
+      setCurtain(true);
+      await delay(1100);
+      scenes.forEach(id => { $(id).hidden = id !== next; });
+      $('startOverlay').hidden = next !== 'opening';
+      scene = next;
+      $('activeSectionBanner').hidden = next !== 'categories' && next !== 'level50';
+      if (next === 'sectionIntro' || next === 'sectionEnd') renderSection();
+      if (next === 'categories') renderCategory();
+      if (next === 'level50') $('activeSectionName').textContent = 'Fan nivel 50';
+      stage.scrollIntoView({ behavior: 'auto', block: 'start' });
+      setCurtain(false);
+      await delay(1050);
+      $('curtainBtn').disabled = false; transitioning = false;
+      if (celebration) celebrate();
+      if (next === 'categories') {
+        introduceCategory();
+        if (fromSectionIntro) $('categoryTitle').focus({ preventScroll: true });
+      }
+      else if (next === 'level50' && fromSectionIntro) $('level50Title').focus({ preventScroll: true });
+      else if (next === 'sectionIntro') {
+        $('sectionAnnouncement').showModal();
+        hostDialogue(sectionIntroTarget === 'level50' ? [
+          ['¡Comienza una premiación muy especial!', '¡Un aplauso para nuestro primer fan nivel 50!'],
+          ['Gracias por acompañarnos todo el año.', '¡Tenemos un trofeo preparado para ti!']
+        ] : [
+          [`¡Comienzan los premios de ${rows[current].seccion}!`, '¡Chat, preparen sus porras!'],
+          ['Tenemos categorías muy especiales.', '¡Vamos a descubrir quiénes serán premiados!']
+        ]);
+        startSectionCountdown();
+      }
+      else if (next === 'sectionEnd') hostDialogue([
+        [`¡Un aplauso para ${rows[current].seccion}!`, '¡Qué bonito celebrarlo juntos!'],
+        ['Gracias a cada persona nominada.', '¡La gala continúa con más sorpresas!']
+      ], true);
+      else if (next === 'level50End') hostDialogue([
+        ['¡Gracias por tanto apoyo!', '¡Esta comunidad brilla gracias a ustedes!'],
+        ['Aún nos queda un último trofeo.', '¡Vamos al cierre para todo el chat!']
+      ], true);
+    }
+    function speak(botton, bao, celebrating = false) {
+      const active = $(scene);
+      active.querySelectorAll('[data-character]').forEach(character => {
+        character.querySelector('.speech').textContent = character.dataset.character === 'botton' ? botton : bao;
+        clearTimeout(characterTimers.get(character));
+        character.classList.remove('talking', 'celebrate');
+        void character.offsetWidth;
+        character.classList.add(celebrating ? 'celebrate' : 'talking');
+        characterTimers.set(character, setTimeout(() => character.classList.remove('talking', 'celebrate'), 2800));
+      });
+    }
+    function stopHostDialogue() { clearTimeout(hostTimer); hostTimer = 0; }
+    function hostDialogue(lines, celebrating = false) {
+      stopHostDialogue();
+      const activeScene = scene;
+      function nextLine(index) {
+        if (scene !== activeScene || index >= lines.length) return;
+        speak(lines[index][0], lines[index][1], celebrating);
+        if (index + 1 < lines.length) hostTimer = setTimeout(() => nextLine(index + 1), 3000);
+      }
+      nextLine(0);
+    }
+    function introduceCategory() {
+      const item = rows[current];
+      if (!item) return;
+      hostDialogue([
+        [`¡Bienvenidos a ${item.categoria}!`, '¡Esta categoría viene cargada de magia!'],
+        ['Un aplauso para cada nominación.', '¡Chat, preparen sus porras!'],
+        ['El sobre está listo.', '¿Quién se llevará el premio?']
+      ]);
+    }
+    function sectionBounds() {
+      let start = current, end = current;
+      const name = rows[current].seccion;
+      while (start > 0 && rows[start - 1].seccion === name) start--;
+      while (end + 1 < rows.length && rows[end + 1].seccion === name) end++;
+      return { start, end };
+    }
+    function renderSection() {
+      if (!rows.length) return;
+      const item = rows[current], { start, end } = sectionBounds(), count = end - start + 1;
+      const isLevel50 = sectionIntroTarget === 'level50';
+      $('sectionIntroName').textContent = isLevel50 ? 'nuestro fan nivel 50' : item.seccion;
+      $('sectionIntroDescription').textContent = isLevel50
+        ? '¡Una sección especial para agradecer un año de apoyo y celebrar al primer fan en alcanzar el nivel 50!'
+        : `¡Comienza una nueva parte de la gala! Nos esperan ${count} categoría${count === 1 ? '' : 's'} para celebrar juntos.`;
+      $('sectionIntroTrophy').hidden = isLevel50;
+      $('sectionIntroTrophy50').hidden = !isLevel50;
+      $('sectionEndName').textContent = item.seccion;
+      $('sectionEndDescription').textContent = end + 1 < rows.length
+        ? `Cerramos esta sección con mucho cariño. ¡Prepárense para ${rows[end + 1].seccion}!`
+        : 'Cerramos las categorías. ¡Ahora nos espera una premiación especial para nuestro primer fan nivel 50!';
+      $('sectionEndNext').textContent = end + 1 < rows.length ? 'Siguiente sección →' : 'Premiación especial →';
+    }
+    function renderCategory() {
+      if (!rows.length) return;
+      const item = rows[current], isRevealed = revealed.has(current);
+      const { start, end } = sectionBounds();
+      $('activeSectionName').textContent = item.seccion;
+      $('categoryCounter').textContent = `Categoría ${current - start + 1} de ${end - start + 1} · ✦`;
+      $('categoryTitle').textContent = item.categoria;
+      $('categoryDescription').textContent = item.descripcion;
+      const list = $('nominees'); list.replaceChildren();
+      item.nominees.forEach(name => { const li = document.createElement('li'); li.textContent = name; list.appendChild(li); });
+      $('winnerBox').hidden = !isRevealed;
+      $('winnerName').textContent = isRevealed ? item.ganador : '';
+      $('diplomaWinner').textContent = isRevealed ? item.ganador : '¿Quién será?';
+      $('diplomaCategory').textContent = item.categoria;
+      $('revealBtn').disabled = isRevealed || revealing;
+      $('revealBtn').textContent = isRevealed ? '✦ Ganador revelado' : '✦ Revelar ganador';
+      $('viewAward').hidden = !isRevealed;
+      $('prevBtn').textContent = current === start ? '← Apertura de sección' : '← Anterior';
+      $('nextBtn').textContent = current === end ? 'Finalizar sección →' : 'Siguiente →';
+    }
+    function moveCategory(step) {
+      if (transitioning || !rows.length) return;
+      const { start, end } = sectionBounds();
+      if (step < 0 && current === start) { sectionIntroTarget = 'categories'; changeScene('sectionIntro'); return; }
+      if (step > 0 && current === end) { changeScene('sectionEnd', true); return; }
+      stopHostDialogue();
+      revealToken++; revealing = false; current += step;
+      renderCategory(); introduceCategory();
+    }
+
+    async function enableAudio() {
+      if (muted) return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) throw new Error('Web Audio no está disponible');
+        if (!audio) audio = new AudioContext();
+        if (audio.state === 'suspended') await audio.resume();
+      } catch (error) { setStatus(`No se pudo activar el sonido: ${error.message}`); }
+    }
+    function tone(frequency, start, duration, volume, type = 'sine') {
+      if (!audio || muted || audio.state !== 'running') return;
+      const oscillator = audio.createOscillator(), gain = audio.createGain();
+      oscillator.type = type; oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, start); gain.gain.exponentialRampToValueAtTime(volume, start + .02);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      oscillator.connect(gain); gain.connect(audio.destination); oscillator.start(start); oscillator.stop(start + duration);
+    }
+    function noise(start, duration, volume, filterFrequency) {
+      if (!audio || muted || audio.state !== 'running') return;
+      const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const source = audio.createBufferSource(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+      source.buffer = buffer; filter.type = 'bandpass'; filter.frequency.value = filterFrequency;
+      gain.gain.setValueAtTime(volume, start); gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
+      source.connect(filter); filter.connect(gain); gain.connect(audio.destination); source.start(start); source.stop(start + duration);
+    }
+    function drumroll() {
+      if (!audio || muted || audio.state !== 'running') return;
+      const now = audio.currentTime;
+      for (let i = 0; i < 13; i++) noise(now + i * .065, .065, .055 + i * .003, 1100);
+    }
+    function applauseAndFanfare(fanfare = true) {
+      if (!audio || muted || audio.state !== 'running') return;
+      const now = audio.currentTime;
+      for (let i = 0; i < 50; i++) noise(now + Math.random() * 2.4, .08 + Math.random() * .1, .018, 1200 + Math.random() * 1800);
+      if (fanfare) [523.25, 659.25, 783.99, 1046.5].forEach((frequency, i) => tone(frequency, now + i * .12, .5, .045, 'triangle'));
+    }
+    function victoryMusic() {
+      if (!audio || muted || audio.state !== 'running') return;
+      const now = audio.currentTime;
+      const melody = [523.25, 523.25, 659.25, 783.99, 659.25, 783.99, 1046.5];
+      melody.forEach((frequency, i) => {
+        const start = now + i * .19;
+        tone(frequency, start, i === melody.length - 1 ? .8 : .24, .045, 'triangle');
+        if (i % 2 === 0) tone(frequency / 2, start, .32, .025, 'sine');
+      });
+    }
+    function openingMusic() {
+      if (!audio || muted || audio.state !== 'running') return;
+      const now = audio.currentTime;
+      const melody = [392, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 587.33, 523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 783.99, 587.33, 739.99, 880, 1174.66];
+      melody.forEach((frequency, i) => {
+        const start = now + i * .24;
+        tone(frequency, start, i === melody.length - 1 ? .43 : .27, .035, 'triangle');
+        if (i % 4 === 0) tone(frequency / 2, start, .75, .02, 'sine');
+      });
+    }
+    function celebrate() {
+      launchConfetti(); applauseAndFanfare();
+      if (scene === 'tribute') hostDialogue([
+        ['¡Te queremos, Lau!', '¡Este trofeo es para ti!'],
+        ['Tu chat preparó unas palabras muy especiales.', '¡Y una sorpresa para la mejor streamer!']
+      ], true);
+      if (scene === 'finale') hostDialogue([
+        ['¡El chat es increíble!', '¡Este premio es para ustedes!'],
+        ['Cada persona hace especial esta comunidad.', '¡Un aplauso para todo el chat!'],
+        ['Gracias por acompañarnos esta noche.', '¡Nos vemos en la próxima aventura!']
+      ], true);
+      if (scene === 'level50') hostDialogue([
+        [`¡Un aplauso para ${LEVEL_50_FAN}, nuestro primer fan nivel 50!`, '¡Este trofeo es para ti!'],
+        ['Gracias por tu apoyo durante todo el año.', '¡Qué alegría tenerte en esta comunidad!']
+      ], true);
+    }
+
+    function createConfetti(canvas) {
+      const ctx = canvas.getContext('2d');
+      let particles = [], frame = 0, lastFrame = 0, width = 0, height = 0;
+      function resize() {
+        const bounds = canvas.getBoundingClientRect(), scale = Math.min(window.devicePixelRatio || 1, 2);
+        width = bounds.width; height = bounds.height;
+        canvas.width = Math.round(width * scale); canvas.height = Math.round(height * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      }
+      function paint() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.fillStyle = p.color;
+          if (p.shape === 0) {
+            ctx.beginPath(); ctx.moveTo(0, p.size * .4); ctx.bezierCurveTo(-p.size, -p.size * .2, -p.size * .5, -p.size, 0, -p.size * .4); ctx.bezierCurveTo(p.size * .5, -p.size, p.size, -p.size * .2, 0, p.size * .4); ctx.fill();
+          } else if (p.shape === 1) {
+            ctx.beginPath(); for (let i = 0; i < 10; i++) { const r = i % 2 ? p.size * .35 : p.size * .7, a = i * Math.PI / 5; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill();
+          } else ctx.fillRect(-p.size * .25, -p.size, p.size * .5, p.size * 2);
+          ctx.restore();
+        });
+      }
+      function draw(time) {
+        const step = lastFrame ? Math.min((time - lastFrame) / 16.67, 3) : 1; lastFrame = time;
+        particles = particles.filter(p => p.y < height + 30);
+        particles.forEach(p => { p.x += p.vx * step; p.y += p.vy * step; p.angle += p.spin * step; });
+        paint();
+        frame = particles.length ? requestAnimationFrame(draw) : 0;
+      }
+      function launch() {
+        stop();
+        resize();
+        const colors = ['#ff93bf', '#e9b955', '#fff3df', '#b69bdf', '#e45993'];
+        for (let i = 0; i < 150; i++) particles.push({x: Math.random() * width, y: i % 2 ? Math.random() * height * .35 : -20 - Math.random() * height * .45, vx: (Math.random() - .5) * 2, vy: 1.8 + Math.random() * 3, size: 7 + Math.random() * 7, angle: Math.random() * 7, spin: (Math.random() - .5) * .12, color: colors[i % colors.length], shape: i % 3});
+        paint();
+        frame = requestAnimationFrame(draw);
+      }
+      function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0; particles = []; lastFrame = 0;
+        ctx.clearRect(0, 0, width, height);
+      }
+      window.addEventListener('resize', () => { if (frame) resize(); });
+      return { launch, stop };
+    }
+    const stageConfetti = createConfetti($('confetti'));
+    const modalConfetti = createConfetti($('modalConfetti'));
+    const winnerConfetti = createConfetti($('winnerConfetti'));
+    const specialTrophyConfetti = createConfetti($('specialTrophyConfetti'));
+    function launchConfetti() { stageConfetti.launch(); }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob), link = document.createElement('a');
+      link.href = url; link.download = filename; document.body.appendChild(link); link.click(); link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+    function wrapText(context, text, maxWidth) {
+      const words = text.split(/\s+/), lines = []; let line = '';
+      for (const word of words) {
+        const candidate = line ? `${line} ${word}` : word;
+        if (context.measureText(candidate).width > maxWidth && line) { lines.push(line); line = word; }
+        else line = candidate;
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+    function fitLines(context, text, maxWidth, maxLines, maxSize, minSize, font = 'Georgia', style = '') {
+      for (let size = maxSize; size >= minSize; size--) {
+        context.font = `${style} ${size}px ${font}`.trim();
+        const lines = wrapText(context, text, maxWidth);
+        if (lines.length <= maxLines && lines.every(line => context.measureText(line).width <= maxWidth)) return { lines, size };
+      }
+      throw new Error('El texto es demasiado largo para el diploma. Acórtalo en el CSV.');
+    }
+    function drawLines(context, text, x, centerY, maxWidth, maxLines, maxSize, minSize, color, font = 'Georgia', style = '') {
+      const { lines, size } = fitLines(context, text, maxWidth, maxLines, maxSize, minSize, font, style);
+      context.font = `${style} ${size}px ${font}`.trim(); context.fillStyle = color;
+      lines.forEach((line, i) => context.fillText(line, x, centerY + (i - (lines.length - 1) / 2) * size * 1.15));
+    }
+    function openWinner() {
+      if (scene !== 'categories' || !revealed.has(current) || $('winnerModal').open) return;
+      $('modalWinner').textContent = rows[current].ganador;
+      $('modalCategory').textContent = rows[current].categoria;
+      $('winnerNext').textContent = current === sectionBounds().end ? 'Finalizar sección →' : 'Siguiente categoría →';
+      $('winnerModal').showModal();
+      winnerConfetti.launch();
+      $('winnerViewAward').focus();
+    }
+    function openAward(kind) {
+      if (kind === 'category' && !revealed.has(current)) return;
+      if ($('awardModal').open) return;
+      awardKind = kind;
+      $('specialDiploma').hidden = kind !== 'special';
+      $('diploma').hidden = kind !== 'category';
+      $('chatDiploma').hidden = kind !== 'chat';
+      $('level50Diploma').hidden = kind !== 'level50';
+      $('modalTitle').textContent = kind === 'special' ? '✦ Premio especial para Lauluphine ✦' : kind === 'chat' ? '✦ Premio para todo el chat ✦' : kind === 'level50' ? '✦ Premio especial nivel 50 ✦' : '✦ Premio de la categoría ✦';
+      $('modalStatus').textContent = '';
+      const diploma = kind === 'special' ? $('specialDiploma') : kind === 'chat' ? $('chatDiploma') : kind === 'level50' ? $('level50Diploma') : $('diploma');
+      diploma.classList.remove('revealed');
+      $('awardModal').showModal();
+      modalConfetti.launch();
+      void diploma.offsetWidth;
+      diploma.classList.add('revealed');
+      $('closeAward').focus();
+    }
+    async function exportAward(kind) {
+      const isChat = kind === 'chat', isSpecial = kind === 'special', isLevel50 = kind === 'level50';
+      const item = rows[current];
+      if (!isChat && !isSpecial && !isLevel50 && (!item || !revealed.has(current))) return;
+      try {
+        const out = document.createElement('canvas'); out.width = 2000; out.height = 1400;
+        const c = out.getContext('2d'); c.scale(2, 2);
+        const bg = c.createLinearGradient(0, 0, 1000, 700); bg.addColorStop(0, '#fffaf2'); bg.addColorStop(1, '#f7e3ef');
+        c.fillStyle = bg; c.fillRect(0, 0, 1000, 700);
+        c.strokeStyle = '#a94564'; c.lineWidth = 9; c.strokeRect(16, 16, 968, 668);
+        c.strokeStyle = '#c9a263'; c.lineWidth = 3; c.strokeRect(30, 30, 940, 640); c.lineWidth = 1; c.strokeRect(39, 39, 922, 622);
+        c.strokeStyle = '#c9a263'; c.beginPath(); c.moveTo(85, 48); c.quadraticCurveTo(500, 140, 915, 48); c.stroke();
+        for (let i = 0; i < 13; i++) {
+          const x = 95 + i * 67.5, y = 48 + (1 - Math.pow((x - 500) / 415, 2)) * 45;
+          c.fillStyle = i % 2 ? '#c9798f' : '#d8b16b';
+          c.beginPath(); c.arc(x, y, i % 2 ? 4 : 5, 0, Math.PI * 2); c.fill();
+        }
+        [100, 900].forEach((x, i) => {
+          c.strokeStyle = '#c9a263'; c.beginPath(); c.moveTo(x, 40); c.lineTo(x, 125); c.stroke();
+          c.fillStyle = i ? '#c76f89' : '#b95570'; c.beginPath(); c.arc(x, 140, 15, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#fff1d2'; c.beginPath(); c.arc(x - 5, 135, 3, 0, Math.PI * 2); c.fill();
+        });
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#d1a96e'; c.font = '32px Georgia';
+        [[110,260],[890,260],[115,465],[885,465],[155,580],[845,580]].forEach(([x,y]) => c.fillText('❄', x, y));
+        c.fillStyle = '#c1778d'; c.font = '22px Georgia';
+        [[155,320],[845,320],[110,380],[890,380],[205,205],[795,205]].forEach(([x,y]) => c.fillText('✦', x, y));
+        c.fillStyle = '#b66d81'; c.font = '30px Georgia';
+        [[75,75],[925,75],[75,625],[925,625]].forEach(([x,y]) => c.fillText('❦', x, y));
+        c.fillStyle = '#a94564'; c.fillRect(278, 365, 444, 40);
+        c.strokeStyle = '#ddb879'; c.lineWidth = 1; c.strokeRect(282, 369, 436, 32);
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillStyle = '#b27d59'; c.font = 'bold 16px Arial'; c.fillText('✦  L A U L U P H I N E   A W A R D S  ✦', 500, 70);
+        const trophy = document.querySelector(isSpecial ? '#specialDiploma img[data-asset="trophyEspecial"]' : isLevel50 ? '#level50Diploma img[data-asset="trophy50"]' : '#diploma img[data-asset="trophy"]');
+        if (trophy.complete && trophy.naturalWidth) {
+          const ratio = Math.min(330 / trophy.naturalWidth, 270 / trophy.naturalHeight);
+          const w = trophy.naturalWidth * ratio, h = trophy.naturalHeight * ratio;
+          c.drawImage(trophy, 500 - w / 2, 90 + (270 - h) / 2, w, h);
+        } else {
+          c.strokeStyle = '#d9b678'; c.setLineDash([6, 6]); c.strokeRect(400, 150, 200, 150); c.setLineDash([]);
+          c.fillStyle = '#a87d91'; c.font = '16px Arial'; c.fillText(isSpecial ? 'Trofeo especial no disponible' : isLevel50 ? 'Trofeo nivel 50 no disponible' : 'Trofeo Principal no disponible', 500, 225);
+        }
+        c.fillStyle = '#fff2db'; c.font = 'bold 15px Arial'; c.fillText(isChat ? 'UN TROFEO PARA NUESTRA COMUNIDAD' : isSpecial ? 'PREMIO ESPECIAL' : isLevel50 ? 'PREMIO ESPECIAL NIVEL 50' : 'DIPLOMA DE RECONOCIMIENTO', 500, 385);
+        drawLines(c, isChat ? 'Para todo el chat' : isSpecial ? 'Lauluphine' : isLevel50 ? LEVEL_50_FAN : item.ganador, 500, 455, 790, 2, 56, 20, '#984667', '"Brush Script MT","Segoe Script","Lucida Handwriting",cursive', 'italic');
+        c.strokeStyle = '#d1a96e'; c.beginPath(); c.moveTo(395, 490); c.lineTo(605, 490); c.stroke();
+        drawLines(c, isChat ? 'Para quienes hacen magia en cada momento' : isSpecial ? 'A la mejor streamer' : isLevel50 ? 'Por tu apoyo durante todo el año y por ser el primer fan en alcanzar el nivel 50. ¡Gracias por acompañarnos!' : item.categoria, 500, 535, 820, 2, 25, 14, '#927187');
+        c.fillStyle = '#b27d59'; c.font = '18px Georgia'; c.fillText('❄   ✦   ♡   ✦   ❄', 500, 580);
+        c.font = '16px Georgia'; c.fillText('Con cariño, Lauluphine y su comunidad ♡', 500, 620);
+        const blob = await new Promise((resolve, reject) => {
+          try { out.toBlob(result => result ? resolve(result) : reject(new Error('El navegador no pudo crear el PNG.')), 'image/png'); }
+          catch (error) { reject(error); }
+        });
+        downloadBlob(blob, isChat ? 'trofeo-del-chat.png' : isSpecial ? 'diploma-especial-lauluphine.png' : isLevel50 ? 'diploma-fan-nivel-50.png' : 'diploma-lauluphine.png');
+        setStatus(trophy.complete && trophy.naturalWidth ? 'PNG descargado.' : `PNG descargado sin imagen: coloca ${isSpecial ? 'trophy_especial.png' : isLevel50 ? 'trophy_50.png' : 'trophy.png'} en la carpeta assets.`);
+      } catch (error) { setStatus(`No se pudo exportar el PNG: ${error.message}`); }
+    }
+
+    $('soundBtn').addEventListener('click', async () => {
+      muted = !muted; $('soundBtn').textContent = muted ? '♪ Activar sonido' : '♪ Silenciar';
+      $('soundBtn').setAttribute('aria-pressed', String(muted));
+      if (muted && audio && audio.state === 'running') await audio.suspend();
+      if (!muted) await enableAudio();
+    });
+    $('introBtn').addEventListener('click', async () => {
+      if (introState !== 'ready') return;
+      introState = 'playing';
+      $('introBtn').disabled = true;
+      $('introBtn').textContent = '♪ La gala está por comenzar';
+      const deadline = performance.now() + 5000;
+      const updateCountdown = () => {
+        const remaining = Math.max(0, Math.ceil((deadline - performance.now()) / 1000));
+        $('introMessage').textContent = `El telón se abre en ${remaining}…`;
+      };
+      updateCountdown();
+      introCountdown = setInterval(updateCountdown, 250);
+      introTimer = setTimeout(completeIntro, 5000);
+      await enableAudio();
+      if (introState === 'playing') openingMusic();
+    });
+    $('curtainBtn').addEventListener('click', () => {
+      if (stage.classList.contains('closed') && introState !== 'complete') completeIntro();
+      else setCurtain(!stage.classList.contains('closed'));
+    });
+    $('startBtn').addEventListener('click', async () => { await enableAudio(); changeScene('tribute', true); });
+    $('showDedication').addEventListener('click', async () => {
+      await enableAudio();
+      if (scene !== 'tribute' || $('specialTrophyModal').open) return;
+      const firstReveal = $('specialReveal').hidden;
+      $('specialReveal').hidden = false;
+      scrollDedicationOnClose = firstReveal;
+      if (firstReveal) celebrate();
+      $('specialTrophyModal').showModal();
+      specialTrophyConfetti.launch();
+      $('closeSpecialTrophy').focus();
+    });
+    $('closeSpecialTrophy').addEventListener('click', () => $('specialTrophyModal').close());
+    $('readDedication').addEventListener('click', () => {
+      scrollDedicationOnClose = true;
+      $('specialTrophyModal').close();
+    });
+    $('specialTrophyModal').addEventListener('close', () => {
+      specialTrophyConfetti.stop();
+      if (scrollDedicationOnClose && scene === 'tribute') {
+        $('specialReveal').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+      scrollDedicationOnClose = false;
+    });
+    $('toCategories').addEventListener('click', async () => { await enableAudio(); await csvReady; current = 0; sectionIntroTarget = 'categories'; changeScene('sectionIntro'); });
+    $('sectionAnnouncement').addEventListener('cancel', event => { event.preventDefault(); startSelectedSection(); });
+    $('sectionIntroBack').addEventListener('click', () => {
+      if (transitioning) return;
+      if (sectionIntroTarget === 'level50') changeScene(level50IntroReturn);
+      else if (current === 0) changeScene('tribute');
+      else { current--; changeScene('sectionEnd'); }
+    });
+    $('sectionEndBack').addEventListener('click', () => changeScene('categories'));
+    $('sectionEndNext').addEventListener('click', () => {
+      if (transitioning) return;
+      if (current < rows.length - 1) { current++; sectionIntroTarget = 'categories'; }
+      else { sectionIntroTarget = 'level50'; level50IntroReturn = 'sectionEnd'; }
+      changeScene('sectionIntro');
+    });
+    $('skipToLevel50').addEventListener('click', () => {
+      if (transitioning) return;
+      sectionIntroTarget = 'level50'; level50IntroReturn = 'categories'; changeScene('sectionIntro');
+    });
+    $('level50Back').addEventListener('click', () => {
+      if (transitioning) return;
+      sectionIntroTarget = 'level50'; changeScene('sectionIntro');
+    });
+    $('level50Finish').addEventListener('click', () => changeScene('level50End', true));
+    $('level50EndBack').addEventListener('click', () => changeScene('level50'));
+    $('toGalaFinale').addEventListener('click', async () => { await enableAudio(); changeScene('finale', true); });
+    $('backSpecialEnd').addEventListener('click', () => changeScene('level50End'));
+    $('restart').addEventListener('click', () => changeScene('opening'));
+    $('prevBtn').addEventListener('click', () => moveCategory(-1));
+    $('nextBtn').addEventListener('click', () => moveCategory(1));
+    $('revealBtn').addEventListener('click', async () => {
+      if (revealing || revealed.has(current)) return;
+      stopHostDialogue();
+      revealing = true; const token = ++revealToken; renderCategory();
+      await enableAudio();
+      if (token !== revealToken || scene !== 'categories') return;
+      speak('Y el premio es para…', '¡Redoble, por favor!'); drumroll();
+      await delay(950);
+      if (token !== revealToken || scene !== 'categories') return;
+      revealing = false; revealed.add(current); renderCategory();
+      hostDialogue([
+        [`¡Felicidades, ${rows[current].ganador}!`, '¡Un aplauso para quien ganó!'],
+        ['¡Qué momento tan especial!', '¡Preparen el confeti y el diploma!'],
+        ['¡Aquí está tu premio!', '¡Gracias por hacer brillar esta gala!']
+      ], true);
+      launchConfetti(); applauseAndFanfare(false); victoryMusic();
+      openWinner();
+    });
+    $('downloadChat').addEventListener('click', () => exportAward('chat'));
+    $('viewChat').addEventListener('click', () => openAward('chat'));
+    $('viewLevel50').addEventListener('click', () => openAward('level50'));
+    $('viewSpecial').addEventListener('click', () => openAward('special'));
+    $('viewAward').addEventListener('click', () => openAward('category'));
+    $('closeWinner').addEventListener('click', () => $('winnerModal').close());
+    $('winnerModal').addEventListener('close', () => winnerConfetti.stop());
+    $('winnerViewAward').addEventListener('click', () => {
+      returnToWinner = true;
+      $('winnerModal').close();
+      openAward('category');
+    });
+    $('winnerNext').addEventListener('click', () => {
+      $('winnerModal').close();
+      moveCategory(1);
+    });
+    $('closeAward').addEventListener('click', () => $('awardModal').close());
+    $('awardModal').addEventListener('close', () => {
+      modalConfetti.stop();
+      if (returnToWinner) {
+        returnToWinner = false;
+        openWinner();
+      }
+    });
+    $('downloadAward').addEventListener('click', () => exportAward(awardKind));
+    $('loadLocalCsv').addEventListener('click', () => $('csvFile').click());
+    $('csvFile').addEventListener('change', async event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = parseCsv(await file.text());
+        stopHostDialogue();
+        rows = parsed; current = 0; revealed.clear(); revealToken++; revealing = false;
+        renderSection(); renderCategory();
+        $('csvHelp').hidden = true;
+        setStatus(`CSV local cargado: ${rows.length} categoría${rows.length === 1 ? '' : 's'}.`);
+      } catch (error) {
+        setStatus(`No se pudo cargar el CSV local: ${error.message}`);
+      } finally {
+        event.target.value = '';
+      }
+    });
+    const csvReady = loadCsv();
+  </script>
+</body>
+</html>
